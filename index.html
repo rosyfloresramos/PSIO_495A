@@ -1,0 +1,308 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCU Timeline: The Road to Avengers: Doomsday</title>
+<style>
+  :root { --bg:#0d0d12; --card:#1a1a24; --accent:#e62429; --text:#f1f1f1; --muted:#a0a0b0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { text-align:center; padding:2.5rem 1rem 1.5rem; background:linear-gradient(180deg,#2a0608,var(--bg)); }
+  header h1 { font-size:clamp(1.8rem,4vw,3rem); }
+  header h1 span { color:var(--accent); }
+  header p { color:var(--muted); margin-top:.5rem; }
+  .controls { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; padding:.75rem 1rem; }
+  .controls button { background:var(--card); color:var(--text); border:1px solid #333; padding:.5rem 1rem;
+    border-radius:999px; cursor:pointer; font-size:.9rem; }
+  .controls button.active { background:var(--accent); border-color:var(--accent); }
+  .timeline { max-width:1150px; margin:0 auto; padding:1rem;
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:1.25rem; }
+  .card { background:var(--card); border:none; color:inherit; font:inherit; text-align:left;
+    border-radius:12px; overflow:hidden; cursor:pointer; position:relative; transition:transform .2s, box-shadow .2s; }
+  .card:hover, .card:focus-visible { transform:translateY(-6px); box-shadow:0 10px 25px rgba(230,36,41,.4); outline:none; }
+  .card.finale { box-shadow:0 0 0 3px var(--accent); }
+  .poster { aspect-ratio:2/3; display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:1rem; font-weight:800; font-size:1.05rem; text-shadow:0 2px 6px rgba(0,0,0,.6); }
+  .poster img { width:100%; height:100%; object-fit:cover; }
+  .num { position:absolute; top:8px; left:8px; background:rgba(0,0,0,.75); padding:2px 8px; border-radius:6px; font-size:.8rem; }
+  .info { padding:.75rem; }
+  .info h3 { font-size:.95rem; }
+  .info small { color:var(--muted); }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; padding:1rem; z-index:10; }
+  .modal.open { display:flex; }
+  .modal-box { background:var(--card); max-width:620px; width:100%; border-radius:14px; padding:1.75rem;
+    position:relative; max-height:90vh; overflow-y:auto; animation:pop .25s ease; }
+  @keyframes pop { from { transform:scale(.9); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .close { position:absolute; top:8px; right:14px; background:none; border:none; color:var(--text); font-size:1.8rem; cursor:pointer; }
+  .meta { color:var(--muted); font-size:.9rem; margin:.25rem 0 1rem; }
+  .modal-box h4 { color:var(--accent); margin:1rem 0 .3rem; text-transform:uppercase; font-size:.8rem; letter-spacing:1px; }
+  .note { font-style:italic; color:var(--muted); font-size:.85rem; margin-top:1rem; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; padding:2rem 1rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>The Road to <span>Avengers: Doomsday</span></h1>
+  <p>Every MCU movie leading up to the Multiverse Saga finale. Click a movie to learn more.</p>
+</header>
+
+<div class="controls" id="orderControls">
+  <button data-mode="release" class="active">Release Order</button>
+  <button data-mode="story">In-Universe Story Order</button>
+</div>
+<div class="controls" id="phaseControls">
+  <button data-phase="all" class="active">All Phases</button>
+  <button data-phase="1">Phase 1</button><button data-phase="2">Phase 2</button>
+  <button data-phase="3">Phase 3</button><button data-phase="4">Phase 4</button>
+  <button data-phase="5">Phase 5</button><button data-phase="6">Phase 6</button>
+</div>
+
+<main class="timeline" id="timeline"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <button class="close" id="closeBtn" aria-label="Close">&times;</button>
+    <h2 id="mTitle"></h2>
+    <p class="meta" id="mMeta"></p>
+    <h4>Summary</h4><p id="mSummary"></p>
+    <h4>Why It's Important</h4><p id="mWhy"></p>
+    <p class="note" id="mNote"></p>
+  </div>
+</div>
+
+<footer>Fan-made educational project. Not affiliated with Marvel Studios or Disney.</footer>
+
+<script>
+// Movies are listed in RELEASE order. "story" = in-universe order. "poster" = optional image path.
+const movies = [
+  // ---------- PHASE 1 ----------
+  { title:"Iron Man", year:"2008", phase:1, story:3, setting:"2010", poster:"",
+    summary:"Billionaire arms dealer Tony Stark is captured in the desert, builds an armored suit to escape, and becomes Iron Man.",
+    why:"Launched the entire MCU. Its post-credits scene introduced Nick Fury and the 'Avengers Initiative,' creating the shared-universe model." },
+  { title:"The Incredible Hulk", year:"2008", phase:1, story:5, setting:"2011", poster:"",
+    summary:"Scientist Bruce Banner, on the run from the military, struggles to control the Hulk while facing the Abomination.",
+    why:"Introduced General Thaddeus Ross, who returns years later as US President in Captain America: Brave New World." },
+  { title:"Iron Man 2", year:"2010", phase:1, story:4, setting:"2011", poster:"",
+    summary:"Tony faces government pressure, a failing arc reactor, and the vengeful Ivan Vanko (Whiplash).",
+    why:"Introduced Natasha Romanoff (Black Widow) and War Machine, and expanded S.H.I.E.L.D.'s role." },
+  { title:"Thor", year:"2011", phase:1, story:6, setting:"2011", poster:"",
+    summary:"Arrogant god Thor is banished to Earth and must prove himself worthy, while his brother Loki schemes for Asgard's throne.",
+    why:"Brought cosmic and mythological elements into the MCU and introduced Loki, one of the franchise's most important characters." },
+  { title:"Captain America: The First Avenger", year:"2011", phase:1, story:1, setting:"1940s", poster:"",
+    summary:"Frail Steve Rogers becomes a super-soldier and fights Hydra and the Red Skull in WWII before being frozen in ice.",
+    why:"The earliest story in the timeline. It introduced the Tesseract (Space Stone), Bucky Barnes, and Peggy Carter." },
+  { title:"The Avengers", year:"2012", phase:1, story:7, setting:"2012", poster:"",
+    summary:"Nick Fury assembles Earth's mightiest heroes to stop Loki and an alien army from conquering New York.",
+    why:"Proved the shared-universe concept worked and teased Thanos for the first time." },
+
+  // ---------- PHASE 2 ----------
+  { title:"Iron Man 3", year:"2013", phase:2, story:8, setting:"2012", poster:"",
+    summary:"A traumatized Tony Stark battles the Mandarin, who turns out to be a front for scientist Aldrich Killian.",
+    why:"Explored the personal toll of the Battle of New York on Tony." },
+  { title:"Thor: The Dark World", year:"2013", phase:2, story:9, setting:"2013", poster:"",
+    summary:"Thor fights the Dark Elves, who seek the Aether to plunge the universe into darkness.",
+    why:"Revealed the Aether as the Reality Stone, the second Infinity Stone shown on screen." },
+  { title:"Captain America: The Winter Soldier", year:"2014", phase:2, story:10, setting:"2014", poster:"",
+    summary:"Steve discovers Hydra has secretly infiltrated S.H.I.E.L.D. and faces his brainwashed friend Bucky.",
+    why:"Destroyed S.H.I.E.L.D., reshaped the MCU's status quo, and set up Civil War." },
+  { title:"Guardians of the Galaxy", year:"2014", phase:2, story:11, setting:"2014", poster:"",
+    summary:"A ragtag crew of outlaws unites to keep the Power Stone away from Ronan the Accuser.",
+    why:"Expanded the MCU into deep space and properly introduced Thanos and the Infinity Stones." },
+  { title:"Avengers: Age of Ultron", year:"2015", phase:2, story:13, setting:"2015", poster:"",
+    summary:"Tony's peacekeeping AI, Ultron, turns against humanity, and the Avengers must stop him.",
+    why:"Introduced Wanda Maximoff and Vision. The destruction of Sokovia led directly to the Sokovia Accords." },
+  { title:"Ant-Man", year:"2015", phase:2, story:14, setting:"2015", poster:"",
+    summary:"Ex-con Scott Lang inherits Hank Pym's shrinking suit and pulls off a heist to stop Yellowjacket.",
+    why:"Introduced the Quantum Realm, which later becomes key to time travel in Endgame." },
+
+  // ---------- PHASE 3 ----------
+  { title:"Captain America: Civil War", year:"2016", phase:3, story:15, setting:"2016", poster:"",
+    summary:"The Avengers split over the Sokovia Accords, pitting Captain America against Iron Man.",
+    why:"Fractured the team before Thanos arrived and introduced Black Panther and the MCU's Spider-Man." },
+  { title:"Doctor Strange", year:"2016", phase:3, story:19, setting:"2016–2017", poster:"",
+    summary:"Arrogant surgeon Stephen Strange loses use of his hands and turns to the mystic arts.",
+    why:"Introduced magic, the multiverse concept, and the Time Stone." },
+  { title:"Guardians of the Galaxy Vol. 2", year:"2017", phase:3, story:12, setting:"2014", poster:"",
+    summary:"Peter Quill meets his father, Ego the Living Planet, and learns the dark truth about his origins.",
+    why:"Deepened the Guardians' family bonds and introduced Mantis." },
+  { title:"Spider-Man: Homecoming", year:"2017", phase:3, story:18, setting:"2016", poster:"",
+    summary:"Peter Parker balances high school with being Spider-Man while facing the Vulture.",
+    why:"Established Peter's mentorship with Tony Stark, which shapes his whole MCU arc." },
+  { title:"Thor: Ragnarok", year:"2017", phase:3, story:20, setting:"2017", poster:"",
+    summary:"Thor must escape the planet Sakaar and stop his sister Hela from destroying Asgard.",
+    why:"Destroyed Asgard. Its ending leads directly into the opening of Infinity War." },
+  { title:"Black Panther", year:"2018", phase:3, story:17, setting:"2016", poster:"",
+    summary:"T'Challa becomes king of Wakanda and is challenged by Erik Killmonger.",
+    why:"A cultural milestone. Wakanda becomes the battleground in Infinity War." },
+  { title:"Avengers: Infinity War", year:"2018", phase:3, story:22, setting:"2018", poster:"",
+    summary:"Thanos collects all six Infinity Stones, and the heroes unite to try to stop him.",
+    why:"Thanos wins and wipes out half of all life with 'the Snap,' the MCU's biggest turning point." },
+  { title:"Ant-Man and the Wasp", year:"2018", phase:3, story:21, setting:"2018", poster:"",
+    summary:"Scott and Hope van Dyne search the Quantum Realm for Janet van Dyne.",
+    why:"Its post-credits scene traps Scott in the Quantum Realm, which sets up Endgame's time heist." },
+  { title:"Captain Marvel", year:"2019", phase:3, story:2, setting:"1995", poster:"",
+    summary:"Carol Danvers discovers her past on Earth amid the Kree–Skrull war.",
+    why:"Explained the pager Nick Fury used at the end of Infinity War and introduced the Skrulls." },
+  { title:"Avengers: Endgame", year:"2019", phase:3, story:23, setting:"2018–2023", poster:"",
+    summary:"The remaining Avengers use time travel to undo the Snap, leading to a final battle with Thanos.",
+    why:"Concluded the Infinity Saga. Tony Stark and Black Widow die, and Steve Rogers retires." },
+  { title:"Spider-Man: Far From Home", year:"2019", phase:3, story:25, setting:"2024", poster:"",
+    summary:"Grieving Tony's death, Peter faces Mysterio during a European school trip.",
+    why:"Ends with Spider-Man's identity revealed to the world, setting up No Way Home." },
+
+  // ---------- PHASE 4 ----------
+  { title:"Black Widow", year:"2021", phase:4, story:16, setting:"2016", poster:"",
+    summary:"Natasha confronts her past and the Red Room after the events of Civil War.",
+    why:"Introduced Yelena Belova, who later becomes the new Black Widow and a Thunderbolts member." },
+  { title:"Shang-Chi and the Legend of the Ten Rings", year:"2021", phase:4, story:24, setting:"2024", poster:"",
+    summary:"Shang-Chi must confront his father, Wenwu, wielder of the mysterious Ten Rings.",
+    why:"Introduced a major new hero and a mystery about the Ten Rings' signal. Shang-Chi is set to return in Avengers: Doomsday." },
+  { title:"Eternals", year:"2021", phase:4, story:26, setting:"2024", poster:"",
+    summary:"Ancient immortal beings reunite to stop the emergence of the Celestial Tiamut.",
+    why:"Expanded the MCU's cosmic history. Tiamut's body later becomes the source of adamantium in Brave New World." },
+  { title:"Spider-Man: No Way Home", year:"2021", phase:4, story:27, setting:"2024", poster:"",
+    summary:"A spell gone wrong brings villains and Spider-Men from other universes into Peter's world.",
+    why:"Brought the multiverse fully into the MCU. Peter sacrifices his identity so the world forgets him." },
+  { title:"Doctor Strange in the Multiverse of Madness", year:"2022", phase:4, story:28, setting:"2024", poster:"",
+    summary:"Strange protects America Chavez, who can travel between universes, from the Scarlet Witch.",
+    why:"Explored multiverse rules and 'incursions,' which are central to the Secret Wars storyline." },
+  { title:"Thor: Love and Thunder", year:"2022", phase:4, story:30, setting:"2025", poster:"",
+    summary:"Thor reunites with Jane Foster, now the Mighty Thor, to stop Gorr the God Butcher.",
+    why:"Continued Thor's journey of self-discovery and introduced Hercules." },
+  { title:"Black Panther: Wakanda Forever", year:"2022", phase:4, story:29, setting:"2025", poster:"",
+    summary:"Wakanda mourns King T'Challa while facing Namor and the underwater nation of Talokan.",
+    why:"Honored Chadwick Boseman, passed the Black Panther mantle to Shuri, and introduced Namor." },
+
+  // ---------- PHASE 5 ----------
+  { title:"Ant-Man and the Wasp: Quantumania", year:"2023", phase:5, story:31, setting:"2025–2026", poster:"",
+    summary:"Scott and his family are pulled into the Quantum Realm and face Kang the Conqueror.",
+    why:"Introduced Kang, originally planned as the saga's main villain. Marvel later shifted to Doctor Doom." },
+  { title:"Guardians of the Galaxy Vol. 3", year:"2023", phase:5, story:32, setting:"2026", poster:"",
+    summary:"The Guardians fight to save Rocket and confront his creator, the High Evolutionary.",
+    why:"Wrapped up the original Guardians' story and introduced a new lineup of the team." },
+  { title:"The Marvels", year:"2023", phase:5, story:33, setting:"2026", poster:"",
+    summary:"Carol Danvers, Monica Rambeau, and Kamala Khan swap places whenever they use their powers.",
+    why:"Its credits scene introduced the X-Men's Beast, hinting at mutants joining the MCU." },
+  { title:"Deadpool & Wolverine", year:"2024", phase:5, story:34, setting:"2024 (multiverse)", poster:"",
+    summary:"Deadpool teams up with a reluctant Wolverine variant to save his universe from the TVA.",
+    why:"Served largely as a farewell to the Fox Marvel films and showed many mutants outside the main timeline.",
+    note:"Story placement is debated because the film happens mostly outside the main timeline." },
+  { title:"Captain America: Brave New World", year:"2025", phase:5, story:35, setting:"2027", poster:"",
+    summary:"Sam Wilson, now Captain America, uncovers a conspiracy involving President Thaddeus Ross.",
+    why:"Began setting up the saga's finale. Sam is asked to rebuild the Avengers and is warned about 'the others.'" },
+  { title:"Thunderbolts*", year:"2025", phase:5, story:36, setting:"2027–2028", poster:"",
+    summary:"A team of antiheroes led by Yelena Belova is forced together on a dangerous mission.",
+    why:"The team is rebranded as 'The New Avengers,' and the credits scene shows the Fantastic Four's ship arriving." },
+
+  // ---------- PHASE 6 ----------
+  { title:"The Fantastic Four: First Steps", year:"2025", phase:6, story:37, setting:"Earth-828 (separate universe)", poster:"",
+    summary:"Marvel's First Family defends their retro-futuristic world from Galactus and the Silver Surfer.",
+    why:"Kicked off Phase 6 and introduced the Fantastic Four, who are expected to cross into the main MCU in Avengers: Doomsday.",
+    note:"Set in a separate universe, so its in-universe placement is approximate." },
+  { title:"Spider-Man: Brand New Day", year:"2026", phase:6, story:38, setting:"After No Way Home", poster:"",
+    summary:"Peter Parker deals with the consequences of No Way Home, with appearances from Yelena Belova and the Punisher.",
+    why:"Introduced Sadie Sink's Jean Grey ahead of an expected X-Men reboot. A post-credits scene shows Spider-Man in space.",
+    note:"Exact story placement is approximate." },
+  { title:"Avengers: Doomsday", year:"December 2026", phase:6, story:39, setting:"Upcoming", poster:"",
+    summary:"The first of a two-part finale to the Multiverse Saga, with Robert Downey Jr. returning as Doctor Doom.",
+    why:"The culmination of everything above: multiverse threats, new and returning heroes, and the lead-in to Avengers: Secret Wars.",
+    note:"Upcoming film. Details may change, so check official Marvel announcements." }
+];
+
+const phaseColors = {
+  1:"linear-gradient(160deg,#8b1a1a,#2b0a0a)", 2:"linear-gradient(160deg,#1a4d8b,#0a1a2b)",
+  3:"linear-gradient(160deg,#6b1a8b,#1f0a2b)", 4:"linear-gradient(160deg,#1a8b6b,#0a2b20)",
+  5:"linear-gradient(160deg,#8b6b1a,#2b200a)", 6:"linear-gradient(160deg,#3a3a8b,#0a0a2b)"
+};
+
+let mode = "release", phaseFilter = "all";
+const grid = document.getElementById("timeline");
+const modal = document.getElementById("modal");
+let lastFocused = null;
+
+function render() {
+  const list = movies
+    .map((m, i) => ({ ...m, rel: i }))
+    .filter(m => phaseFilter === "all" || m.phase == phaseFilter)
+    .sort((a, b) => mode === "release" ? a.rel - b.rel : a.story - b.story);
+
+  grid.innerHTML = "";
+  list.forEach((m, idx) => {
+    const card = document.createElement("button");
+    card.className = "card" + (m.title === "Avengers: Doomsday" ? " finale" : "");
+    card.setAttribute("aria-label", `${m.title}, view details`);
+    card.innerHTML = `
+      <span class="num">#${idx + 1}</span>
+      <div class="poster" style="background:${phaseColors[m.phase]}">
+        ${m.poster ? `<img src="${m.poster}" alt="${m.title} poster">` : m.title}
+      </div>
+      <div class="info">
+        <h3>${m.title}</h3>
+        <small>${mode === "release" ? "Released: " + m.year : "Set: " + m.setting}</small>
+      </div>`;
+    card.addEventListener("click", () => openModal(m, card));
+    grid.appendChild(card);
+  });
+}
+
+function openModal(m, trigger) {
+  lastFocused = trigger;
+  document.getElementById("mTitle").textContent = m.title;
+  document.getElementById("mMeta").textContent = `Phase ${m.phase} • Released ${m.year} • Story setting: ${m.setting}`;
+  document.getElementById("mSummary").textContent = m.summary;
+  document.getElementById("mWhy").textContent = m.why;
+  document.getElementById("mNote").textContent = m.note || "";
+  modal.classList.add("open");
+  document.getElementById("closeBtn").focus();
+}
+
+function closeModal() {
+  modal.classList.remove("open");
+  if (lastFocused) lastFocused.focus();
+}
+
+document.getElementById("closeBtn").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+function setupButtons(containerId, attr, setter) {
+  document.querySelectorAll(`#${containerId} button`).forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(`#${containerId} button`).forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      setter(btn.dataset[attr]);
+      render();
+    });
+  });
+}
+setupButtons("orderControls", "mode", v => mode = v);
+setupButtons("phaseControls", "phase", v => phaseFilter = v);
+
+render();
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
